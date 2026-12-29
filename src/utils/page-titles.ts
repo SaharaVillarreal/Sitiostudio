@@ -1,7 +1,7 @@
 export const pageTitles: Record<string, string> = {
   "/": "Home",
   "/chi-siamo": "Chi siamo",
-  "/cosa-facciamo": "Cosa facciamo",
+  "/cosa-facciamo": "Cosa faciamo",
   "/contatti": "Contatti",
 };
 
