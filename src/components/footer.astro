@@ -2,10 +2,11 @@
 import "../styles/stylePropio.css"
 import "../styles/global.css";
 import imgFooter from "../assets/waves-lines-footer.png"
-import footer from  "../assets/logo-white-actual.png"
+import footer from  "../assets/logo.png"
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 <section class="w-full bg-dark-grey relative flex flex-col items-center py-12 px-8 md:px-16 lg:px-27 xl:px-34 2xl:px-60">
-    <img src={imgFooter.src} alt="" class="absolute bottom-0 left-0">
+    <img src={imgFooter.src} alt="Logo | Pro" class="absolute bottom-0 left-0">
     <div class="container relative w-full">
         <div class="flex flex-col md:flex-wrap lg:flex-row py-12 text-white">
         <div class="logo w-full lg:w-2/4">
@@ -14,10 +15,10 @@ import footer from  "../assets/logo-white-actual.png"
         <div class="menu-footer w-full lg:w-1/4 pb-2 lg:pb-0">
             <h4 class="text-xl font-semibold">Link rapidi</h4>
             <ul>
-                <li class="py-2 hover:text-green-yellow hover:translate-x-2 transition-all duration-300 cursor-pointer"><a href="/">Home</a></li>
-                <li class="py-2 hover:text-green-yellow hover:translate-x-2 transition-all duration-300 cursor-pointer"><a href="/chi-siamo">Chi siamo</a></li>
-                <li class="py-2 hover:text-green-yellow hover:translate-x-2 transition-all duration-300 cursor-pointer"><a href="/cosa-facciamo">Cosa facciamo</a></li>
-                <li class="py-2 hover:text-green-yellow hover:translate-x-2 transition-all duration-300 cursor-pointer"><a href="/contatti">Contatti</a></li>
+                <li class="py-2 hover:text-green-yellow hover:translate-x-2 transition-all duration-300 cursor-pointer"><a href={`${base}`}>Home</a></li>
+                <li class="py-2 hover:text-green-yellow hover:translate-x-2 transition-all duration-300 cursor-pointer"><a href={`${base}chi-siamo`}>Chi siamo</a></li>
+                <li class="py-2 hover:text-green-yellow hover:translate-x-2 transition-all duration-300 cursor-pointer"><a href={`${base}cosa-facciamo`}>Cosa facciamo</a></li>
+                <li class="py-2 hover:text-green-yellow hover:translate-x-2 transition-all duration-300 cursor-pointer"><a href={`${base}contatti`}>Contatti</a></li>
             </ul>
         </div>
         <div class="info-contatti w-full lg:w-1/4">

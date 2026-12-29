@@ -20,7 +20,7 @@ const openButtons = document.querySelectorAll('[data-modal-target]');
 
 openButtons.forEach((button) => {
     button.addEventListener('click', ()=> {
-      document.body.classList.add('overflow-y-hidden');
+      document.body.classList.add('overflow-hidden');
         const modalID = button.dataset.modalTarget;
         const modal = document.getElementById(modalID);
         console.log(modal)
@@ -41,7 +41,7 @@ document.querySelectorAll('dialog').forEach((modal) => {
     });
     closeButtons.forEach((button) => {
     button.addEventListener('click', () => {
-      document.body.classList.remove('overflow-y-hidden');
+      document.body.classList.remove('overflow-hidden');
       const modal = button.closest('dialog');
 
       if (modal instanceof HTMLDialogElement) {
@@ -53,26 +53,17 @@ document.querySelectorAll('dialog').forEach((modal) => {
 
 });
 
-// MODAL DI CONFERMA RICHIESTA
+dialogs.forEach((modal) => {
+  // Cerrar al hacer clic en el backdrop (fuera del contenido del dialog)
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) {
+      modal.close();
+    }
+  });
 
-const formContatto = document.getElementById("form-contatto");
-const successModal = document.getElementById("success-modal");
-const closeSuccessModal = document.getElementById("close-success-modal");
-const clientName = document.getElementById("client-name");
-
-formContatto.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const nomeCliente = document.getElementById("name").value.trim();
-
-    clientName.textContent = nomeCliente;
-    successModal.classList.remove("hidden");
-    successModal.classList.add("flex");
+  // Siempre que se cierre (backdrop, botón o ESC), restaurar el scroll
+  modal.addEventListener('close', () => {
+    syncBodyScroll();
+  });
 });
 
-closeSuccessModal.addEventListener("click", function() {
-
-    window.location.reload();
-
-});

@@ -67,3 +67,25 @@ dialog[open]::backdrop {
     backdrop-filter: blur(0);
   }
 }
+/* Modal mandata la richiesta della pagina contatti */
+#success-modal {
+    opacity: 0;
+    transition: opacity 220ms ease;
+  }
+
+  #success-modal .success-modal-card {
+    transform: scale(0.86) translateY(10px);
+    opacity: 0;
+    transition:
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 220ms ease;
+  }
+
+  #success-modal.is-open {
+    opacity: 1;
+  }
+
+  #success-modal.is-open .success-modal-card {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }

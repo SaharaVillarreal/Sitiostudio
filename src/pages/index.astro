@@ -10,6 +10,7 @@ const optimizedBackground = await getImage({ src: imgHero, format: 'webp' });
 import imgFAQ from "../assets/img-faq.jpg"
 const optimizedBackground2 = await getImage({ src: imgPrincipal, format: 'webp' });
 const optimizedBackground3 = await getImage({ src: imgFAQ, format: 'webp' });
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 
 <Main namePagina="Proyect I">
@@ -25,7 +26,7 @@ const optimizedBackground3 = await getImage({ src: imgFAQ, format: 'webp' });
         <div class="w-full flex flex-col lg:flex-row justify-between items-center text-center lg:text-left bg-dark-grey rounded-xl px-2 md:px-8 py-7">
             <p class="text-white text-xl md:text-2xl xl:text-3xl font-semibold pb-2 lg:pb-0">Siamo qui per aiutarti. Contattaci ora!</p>
         <div>
-            <a href="/contatti" class="inline-flex mr-2 py-2 px-4 md:px-8 items-center justify-center text-base font-semibold border bg-green-yellow border-green-yellow hover:border-white hover:bg-white rounded-full transition duration-300 bg-lime-300 text-dark-grey">Contatti</a>
+            <a href={`${base}contatti`} class="inline-flex mr-2 py-2 px-4 md:px-8 items-center justify-center text-base font-semibold border bg-green-yellow border-green-yellow hover:border-white hover:bg-white rounded-full transition duration-300 bg-lime-300 text-dark-grey">Contatti</a>
             <a href="tel:3739230356" class="inline-flex py-2 px-4 md:px-6 items-center justify-center text-base font-semibold border bg-green-yellow border-green-yellow hover:border-white hover:bg-white rounded-full transition duration-300 bg-lime-300 text-dark-grey">Chiama ora</a>
         </div>
         </div>
@@ -46,7 +47,7 @@ const optimizedBackground3 = await getImage({ src: imgFAQ, format: 'webp' });
                     <li>Cosa fate (prodotto/servizio).</li>
                     <li>Perché avete scelto di proporre questo prodotto/servizio.</li>
                 </ul>
-                <a href="/chi-siamo" class="inline-flex my-2 py-2 px-4 md:px-8 items-center justify-center text-base text-dark-grey font-semibold border bg-white border-dark-grey hover:bg-dark-grey rounded-full transition duration-300 hover:text-white">Chi siamo</a>
+                <a href={`${base}chi-siamo`} class="inline-flex my-2 py-2 px-4 md:px-8 items-center justify-center text-base text-dark-grey font-semibold border bg-white border-dark-grey hover:bg-dark-grey rounded-full transition duration-300 hover:text-white">Chi siamo</a>
               </div>
         </div>
     </section>
@@ -56,7 +57,7 @@ const optimizedBackground3 = await getImage({ src: imgFAQ, format: 'webp' });
             <h2 class="text-white font-semibold text-3xl lg:text-4xl pb-2">Cosa facciamo</h2>
             <p class="text-white text-lg pb-6 lg:pb-0">Inserire qui una breve descrizione dei servizi che saranno elencati nella sezione sottostante.</p>
           </div>
-            <a href="/cosa-facciamo" class="inline-flex mr-2 py-4 px-2 md:px-8 items-center justify-center text-base font-semibold border bg-green-yellow border-green-yellow hover:border-white hover:bg-white rounded-full transition duration-300 bg-lime-300 text-dark-grey">Tutti i servizi</a>
+            <a href={`${base}cosa-facciamo`} class="inline-flex mr-2 py-4 px-2 md:px-8 items-center justify-center text-base font-semibold border bg-green-yellow border-green-yellow hover:border-white hover:bg-white rounded-full transition duration-300 bg-lime-300 text-dark-grey">Tutti i servizi</a>
         </section>
         <!-- Slider de los servicios -->
         <section class="slider-container bg-green-yellow rounded-xl relative overflow-hidden">

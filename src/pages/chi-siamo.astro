@@ -4,6 +4,7 @@ import NamePagina from "../components/name-page.astro";
 import imgPrincipal from "../assets/img-principal.jpg"
 import { getImage } from 'astro:assets';
 const optimizedBackground2 = await getImage({ src: imgPrincipal, format: 'webp' });
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 import imgTeam from "../assets/team.jpg"
 import imgTeam2 from "../assets/team2.jpg"
 import imgTeam3 from "../assets/team3.jpg"
@@ -44,7 +45,7 @@ import imgTeam6 from "../assets/team6.jpg"
             <div class="px-2 md:px-8 py-7 bg-dark-grey flex flex-col items-center rounded-xl">
                 <span class="text-white text-lg border-b border-b-white/75">Servizi</span>
                 <p class="text-white text-2xl lg:text-3xl xl:text-4xl 2xl:text-5xl py-2">Scopri cosa facciamo</p>
-                <a href="cosa-facciamo.html" class="flex justify-center mt-2 py-2 px-8 text-base font-semibold border bg-green-yellow border-green-yellow hover:border-white hover:bg-white rounded-full transition duration-300 bg-color-dark-grey text-dark-grey">Cosa facciamo</a>
+                <a href={`${base}cosa-facciamo`} class="flex justify-center mt-2 py-2 px-8 text-base font-semibold border bg-green-yellow border-green-yellow hover:border-white hover:bg-white rounded-full transition duration-300 bg-color-dark-grey text-dark-grey">Cosa facciamo</a>
             </div>
         </section>
         <section class="teams pb-12 px-8 md:px-16 lg:px-27 xl:px-34 2xl:px-60">
