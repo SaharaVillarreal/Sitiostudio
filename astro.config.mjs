@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 // https://astro.build/config
 export default defineConfig({
   site: 'https://saharavillarreal.github.io',
-  base: '/Proyect-Sitio-studio',
+  base: '/Sitiostudio',
   vite: {
     plugins: [tailwindcss()],
   },
